@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ဘာသာပြန် | 翻訳 — Myanmar ⇄ 日本語</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+Myanmar:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --bg-primary: #0f0f11;
+    --bg-secondary: #17171a;
+    --bg-panel: #1e1e22;
+    --bg-glass: rgba(255,255,255,0.04);
+    --bg-glass-hover: rgba(255,255,255,0.07);
+    --accent: #f0c060;
+    --accent-dim: rgba(240,192,96,0.15);
+    --accent-ruby: #e05050;
+    --accent-jade: #40c090;
+    --text-primary: #f0ede8;
+    --text-secondary: #8a8882;
+    --text-muted: #4a4845;
+    --border: rgba(255,255,255,0.08);
+    --border-accent: rgba(240,192,96,0.4);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --font-jp: 'Noto Sans JP', sans-serif;
+    --font-my: 'Noto Sans Myanmar', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+    --shadow: 0 2px 20px rgba(0,0,0,0.4);
+  }
+  [data-theme="light"] {
+    --bg-primary: #f5f2ec;
+    --bg-secondary: #ede9e1;
+    --bg-panel: #ffffff;
+    --bg-glass: rgba(0,0,0,0.03);
+    --bg-glass-hover: rgba(0,0,0,0.06);
+    --accent: #c07820;
+    --accent-dim: rgba(192,120,32,0.1);
+    --accent-ruby: #c03030;
+    --accent-jade: #20906a;
+    --text-primary: #1a1816;
+    --text-secondary: #6a6560;
+    --text-muted: #aaa8a2;
+    --border: rgba(0,0,0,0.1);
+    --border-accent: rgba(192,120,32,0.4);
+    --shadow: 0 2px 20px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-jp);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-secondary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    color: #1a1816;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .logo-text {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.3;
+  }
+  .logo-text strong {
+    display: block;
+    font-size: 15px;
+    color: var(--text-primary);
+  }
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .icon-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    background: var(--bg-glass);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    transition: all 0.2s;
+  }
+  .icon-btn:hover {
+    background: var(--bg-glass-hover);
+    color: var(--text-primary);
+    border-color: var(--border-accent);
+  }
+  .icon-btn.active { color: var(--accent); border-color: var(--border-accent); }
+
+  /* MAIN */
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* LANGUAGE SELECTOR */
+  .lang-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .lang-pill {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    font-family: var(--font-jp);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    cursor: default;
+    transition: all 0.2s;
+  }
+  .lang-pill.active-lang {
+    border-color: var(--border-accent);
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+  .swap-btn {
+    width: 42px; height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--bg-panel);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: all 0.25s;
+    flex-shrink: 0;
+  }
+  .swap-btn:hover {
+    background: var(--accent-dim);
+    border-color: var(--border-accent);
+    color: var(--accent);
+    transform: rotate(180deg);
+  }
+
+  /* TRANSLATION PANELS */
+  .panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  @media (max-width: 640px) {
+    .panels { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s;
+  }
+  .panel:focus-within {
+    border-color: var(--border-accent);
+  }
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-glass);
+  }
+  .panel-lang {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .panel-lang.source { color: var(--accent); }
+  .panel-actions {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .panel-btn {
+    padding: 0.25rem 0.5rem;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: var(--radius-sm);
+    transition: all 0.15s;
+  }
+  .panel-btn:hover {
+    background: var(--bg-glass-hover);
+    color: var(--text-primary);
+  }
+  .panel-btn.recording {
+    color: var(--accent-ruby);
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  textarea {
+    width: 100%;
+    flex: 1;
+    min-height: 160px;
+    padding: 1rem;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 1.7;
+    resize: vertical;
+    font-family: var(--font-jp);
+  }
+  textarea::placeholder { color: var(--text-muted); }
+  textarea.myanmar-font { font-family: var(--font-my); }
+  textarea[readonly] {
+    cursor: default;
+  }
+
+  .panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 0.9rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg-glass);
+  }
+  .char-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .speech-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 100px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    display: none;
+  }
+  .speech-badge.visible { display: inline; }
+
+  /* TRANSLATE BUTTON */
+  .translate-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .translate-btn {
+    flex: 1;
+    padding: 0.8rem 1.5rem;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-md);
+    color: #1a1816;
+    font-family: var(--font-jp);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .translate-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+  .translate-btn:active { transform: translateY(0); }
+  .translate-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .translate-btn.loading {
+    pointer-events: none;
+  }
+  .translate-btn .spinner {
+    display: none;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(26,24,22,0.3);
+    border-top-color: #1a1816;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+  .translate-btn.loading .spinner { display: block; }
+  .translate-btn.loading .btn-label { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .auto-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .toggle-switch {
+    position: relative;
+    width: 36px; height: 20px;
+  }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .toggle-track {
+    position: absolute; inset: 0;
+    background: var(--text-muted);
+    border-radius: 100px;
+    transition: 0.2s;
+    cursor: pointer;
+  }
+  .toggle-track::before {
+    content: '';
+    position: absolute;
+    width: 14px; height: 14px;
+    left: 3px; top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+  .toggle-switch input:checked + .toggle-track {
+    background: var(--accent);
+  }
+  .toggle-switch input:checked + .toggle-track::before {
+    transform: translateX(16px);
+  }
+
+  /* STATUS BAR */
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    color: var(--text-secondary);
+    min-height: 38px;
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+  .status-bar.success .status-dot { background: var(--accent-jade); }
+  .status-bar.error .status-dot { background: var(--accent-ruby); }
+  .status-bar.loading .status-dot {
+    background: var(--accent);
+    animation: pulse 1s infinite;
+  }
+
+  /* HISTORY */
+  .history-section {
+    margin-top: 0.5rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .history-count {
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 1px 8px;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+  .clear-btn {
+    padding: 0.25rem 0.75rem;
+    font-size: 12px;
+    border: 1px solid var(--border);
+    background: transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: var(--font-jp);
+    transition: all 0.15s;
+  }
+  .clear-btn:hover {
+    background: rgba(224,80,80,0.1);
+    border-color: rgba(224,80,80,0.4);
+    color: var(--accent-ruby);
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .history-item {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1rem;
+    align-items: start;
+  }
+  @media (max-width: 500px) {
+    .history-item { grid-template-columns: 1fr; }
+  }
+  .history-item:hover {
+    border-color: var(--border-accent);
+    background: var(--bg-glass-hover);
+  }
+  .history-cell {}
+  .history-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+  }
+  .history-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .history-text.my { font-family: var(--font-my); }
+  .history-meta {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 0.5rem;
+    margin-top: 0.25rem;
+  }
+  .history-time {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+  .history-actions {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .history-btn {
+    padding: 0.2rem 0.6rem;
+    font-size: 11px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: var(--font-jp);
+    transition: all 0.15s;
+  }
+  .history-btn:hover {
+    background: var(--accent-dim);
+    border-color: var(--border-accent);
+    color: var(--accent);
+  }
+  .history-btn.del:hover {
+    background: rgba(224,80,80,0.1);
+    border-color: rgba(224,80,80,0.4);
+    color: var(--accent-ruby);
+  }
+  .empty-history {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 13px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+  }
+  .empty-history i {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 0.5rem;
+    opacity: 0.4;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.6rem 1.2rem;
+    font-size: 13px;
+    color: var(--text-primary);
+    box-shadow: var(--shadow);
+    z-index: 999;
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.success i { color: var(--accent-jade); }
+  .toast.error i { color: var(--accent-ruby); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    border-top: 1px solid var(--border);
+    margin-top: 1rem;
+    line-height: 1.8;
+  }
+  footer a { color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">မ日</div>
+    <div class="logo-text">
+      <strong>BhashaTrans</strong>
+      ဘာသာပြန် · 翻訳アプリ
+    </div>
+  </div>
+  <div class="header-controls">
+    <button class="icon-btn" id="themeBtn" title="ライト/ダークモード切替" aria-label="テーマ切替">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+    <button class="icon-btn" id="historyToggleBtn" title="履歴を表示/非表示" aria-label="履歴パネル">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- Language Bar -->
+  <div class="lang-bar">
+    <div class="lang-pill active-lang" id="sourceLangPill">
+      <i class="fa-solid fa-pen-nib" style="font-size:11px; margin-right:4px;"></i>
+      日本語
+    </div>
+    <button class="swap-btn" id="swapBtn" title="言語を入れ替える" aria-label="言語入れ替え">
+      <i class="fa-solid fa-arrow-right-arrow-left"></i>
+    </button>
+    <div class="lang-pill" id="targetLangPill">
+      <i class="fa-solid fa-language" style="font-size:11px; margin-right:4px;"></i>
+      ミャンマー語
+    </div>
+  </div>
+
+  <!-- Translation Panels -->
+  <div class="panels">
+    <!-- Source Panel -->
+    <div class="panel" id="sourcePanel">
+      <div class="panel-header">
+        <span class="panel-lang source" id="sourceLangLabel">日本語 入力</span>
+        <div class="panel-actions">
+          <button class="panel-btn" id="micBtn" title="音声入力" aria-label="音声入力開始">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+          <button class="panel-btn" id="clearSourceBtn" title="クリア" aria-label="テキストをクリア">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <textarea
+        id="sourceText"
+        placeholder="ここにテキストを入力してください..."
+        aria-label="翻訳元テキスト入力"
+      ></textarea>
+      <div class="panel-footer">
+        <span class="char-count" id="sourceCharCount">0 文字</span>
+        <span class="speech-badge" id="speechBadge">
+          <i class="fa-solid fa-circle" style="font-size:8px;"></i> 録音中
+        </span>
+      </div>
+    </div>
+
+    <!-- Target Panel -->
+    <div class="panel" id="targetPanel">
+      <div class="panel-header">
+        <span class="panel-lang" id="targetLangLabel">ミャンマー語 翻訳</span>
+        <div class="panel-actions">
+          <button class="panel-btn" id="speakBtn" title="音声で読み上げ" aria-label="翻訳結果を読み上げ">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+          <button class="panel-btn" id="copyBtn" title="コピー" aria-label="翻訳結果をコピー">
+            <i class="fa-solid fa-copy"></i>
+          </button>
+        </div>
+      </div>
+      <textarea
+        id="targetText"
+        readonly
+        placeholder="翻訳結果がここに表示されます..."
+        aria-label="翻訳結果"
+        class="myanmar-font"
+      ></textarea>
+      <div class="panel-footer">
+        <span class="char-count" id="targetCharCount">0 文字</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Translate Button -->
+  <div class="translate-bar">
+    <button class="translate-btn" id="translateBtn" aria-label="翻訳を実行">
+      <div class="spinner" aria-hidden="true"></div>
+      <span class="btn-label">
+        <i class="fa-solid fa-bolt" style="margin-right:6px;"></i>翻訳する
+      </span>
+    </button>
+    <label class="auto-toggle">
+      <div class="toggle-switch">
+        <input type="checkbox" id="autoTranslateToggle" aria-label="自動翻訳モード">
+        <div class="toggle-track"></div>
+      </div>
+      自動
+    </label>
+  </div>
+
+  <!-- Status Bar -->
+  <div class="status-bar" id="statusBar" role="status" aria-live="polite">
+    <div class="status-dot"></div>
+    <span id="statusText">入力してから「翻訳する」を押してください</span>
+  </div>
+
+  <!-- History Section -->
+  <div class="history-section" id="historySection">
+    <div class="section-header">
+      <div class="section-title">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        翻訳履歴
+        <span class="history-count" id="historyCount">0</span>
+      </div>
+      <button class="clear-btn" id="clearAllHistoryBtn">すべて削除</button>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+
+</main>
+
+<footer>
+  BhashaTrans v1.0 &nbsp;·&nbsp; 翻訳: MyMemory API / LibreTranslate &nbsp;·&nbsp; 音声: Web Speech API<br>
+  データはすべてローカルに保存されます &nbsp;·&nbsp; 完全無料・広告なし
+</footer>
+
+<div class="toast" id="toast" role="alert" aria-live="assertive">
+  <i class="fa-solid fa-circle-check"></i>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+const HISTORY_KEY = 'btrans_history';
+const MAX_HISTORY = 50;
+const AUTO_DELAY = 700;
+
+let sourceLang = 'ja';
+let targetLang = 'my';
+let autoTimer = null;
+let recognition = null;
+let isRecording = false;
+let isSpeaking = false;
+
+const langs = {
+  ja: { label: '日本語', labelFull: '日本語 入力', code: 'ja-JP', isMy: false },
+  my: { label: 'ミャンマー語', labelFull: 'ミャンマー語 翻訳', code: 'my-MM', isMy: true }
+};
+
+// DOM refs
+const sourceTextEl = document.getElementById('sourceText');
+const targetTextEl = document.getElementById('targetText');
+const translateBtn = document.getElementById('translateBtn');
+const swapBtn = document.getElementById('swapBtn');
+const micBtn = document.getElementById('micBtn');
+const clearSourceBtn = document.getElementById('clearSourceBtn');
+const speakBtn = document.getElementById('speakBtn');
+const copyBtn = document.getElementById('copyBtn');
+const sourceLangPill = document.getElementById('sourceLangPill');
+const targetLangPill = document.getElementById('targetLangPill');
+const sourceLangLabel = document.getElementById('sourceLangLabel');
+const targetLangLabel = document.getElementById('targetLangLabel');
+const statusBar = document.getElementById('statusBar');
+const statusText = document.getElementById('statusText');
+const historyList = document.getElementById('historyList');
+const historyCount = document.getElementById('historyCount');
+const clearAllHistoryBtn = document.getElementById('clearAllHistoryBtn');
+const themeBtn = document.getElementById('themeBtn');
+const autoToggle = document.getElementById('autoTranslateToggle');
+const sourceCharCount = document.getElementById('sourceCharCount');
+const targetCharCount = document.getElementById('targetCharCount');
+const speechBadge = document.getElementById('speechBadge');
+const historySection = document.getElementById('historySection');
+const historyToggleBtn = document.getElementById('historyToggleBtn');
+
+// Theme
+let isDark = true;
+function applyTheme(dark) {
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  themeBtn.innerHTML = dark
+    ? '<i class="fa-solid fa-moon"></i>'
+    : '<i class="fa-solid fa-sun"></i>';
+}
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  applyTheme(isDark);
+  localStorage.setItem('btrans_theme', isDark ? 'dark' : 'light');
+});
+const savedTheme = localStorage.getItem('btrans_theme');
+if (savedTheme === 'light') { isDark = false; applyTheme(false); }
+
+// History panel toggle
+historyToggleBtn.addEventListener('click', () => {
+  const hidden = historySection.style.display === 'none';
+  historySection.style.display = hidden ? '' : 'none';
+  historyToggleBtn.classList.toggle('active', hidden);
+});
+
+// Char count
+sourceTextEl.addEventListener('input', () => {
+  const len = sourceTextEl.value.length;
+  sourceCharCount.textContent = len + ' 文字';
+  if (autoToggle.checked) {
+    clearTimeout(autoTimer);
+    if (len > 0) {
+      autoTimer = setTimeout(translate, AUTO_DELAY);
+    }
+  }
+});
+
+// Swap
+swapBtn.addEventListener('click', () => {
+  [sourceLang, targetLang] = [targetLang, sourceLang];
+  updateLangUI();
+  const srcVal = sourceTextEl.value;
+  const tgtVal = targetTextEl.value;
+  sourceTextEl.value = tgtVal;
+  targetTextEl.value = '';
+  sourceCharCount.textContent = tgtVal.length + ' 文字';
+  targetCharCount.textContent = '0 文字';
+  if (tgtVal) setTimeout(translate, 200);
+});
+
+function updateLangUI() {
+  const src = langs[sourceLang];
+  const tgt = langs[targetLang];
+  sourceLangPill.innerHTML = `<i class="fa-solid fa-pen-nib" style="font-size:11px;margin-right:4px;"></i>${src.label}`;
+  targetLangPill.innerHTML = `<i class="fa-solid fa-language" style="font-size:11px;margin-right:4px;"></i>${tgt.label}`;
+  sourceLangLabel.textContent = src.label + ' 入力';
+  targetLangLabel.textContent = tgt.label + ' 翻訳';
+  sourceTextEl.className = src.isMy ? 'myanmar-font' : '';
+  targetTextEl.className = tgt.isMy ? 'myanmar-font' : '';
+  sourceTextEl.placeholder = src.isMy ? 'ဤနေရာတွင် စာသားရိုက်ထည့်ပါ...' : 'ここにテキストを入力してください...';
+  targetTextEl.placeholder = tgt.isMy ? 'ဘာသာပြန်ချက် ဤနေရာတွင် ပေါ်လိမ့်မည်...' : '翻訳結果がここに表示されます...';
+}
+
+// Translate
+translateBtn.addEventListener('click', translate);
+
+async function translate() {
+  const text = sourceTextEl.value.trim();
+  if (!text) { setStatus('入力テキストがありません', ''); return; }
+
+  setStatus('翻訳中...', 'loading');
+  translateBtn.classList.add('loading');
+  translateBtn.disabled = true;
+
+  let result = null;
+  let apiUsed = '';
+
+  // 1st: MyMemory API
+  try {
+    const langPair = `${sourceLang}|${targetLang}`;
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${langPair}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data.responseStatus === 200 && data.responseData.translatedText) {
+      result = data.responseData.translatedText;
+      apiUsed = 'MyMemory';
+    }
+  } catch(e) {}
+
+  // 2nd: LibreTranslate fallback
+  if (!result) {
+    try {
+      const ltRes = await fetch('https://libretranslate.com/translate', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          q: text, source: sourceLang, target: targetLang, format: 'text', api_key: ''
+        })
+      });
+      if (ltRes.ok) {
+        const ltData = await ltRes.json();
+        if (ltData.translatedText) {
+          result = ltData.translatedText;
+          apiUsed = 'LibreTranslate';
+        }
+      }
+    } catch(e) {}
+  }
+
+  translateBtn.classList.remove('loading');
+  translateBtn.disabled = false;
+
+  if (result) {
+    targetTextEl.value = result;
+    targetCharCount.textContent = result.length + ' 文字';
+    setStatus(`翻訳完了 (${apiUsed})`, 'success');
+    saveHistory(text, result);
+  } else {
+    setStatus('翻訳に失敗しました。しばらくしてから再試行してください。', 'error');
+    showToast('翻訳サービスに接続できませんでした', 'error');
+  }
+}
+
+// Status
+function setStatus(msg, type) {
+  statusText.textContent = msg;
+  statusBar.className = 'status-bar' + (type ? ' ' + type : '');
+}
+
+// Clear
+clearSourceBtn.addEventListener('click', () => {
+  sourceTextEl.value = '';
+  targetTextEl.value = '';
+  sourceCharCount.textContent = '0 文字';
+  targetCharCount.textContent = '0 文字';
+  setStatus('クリアしました', '');
+  clearTimeout(autoTimer);
+});
+
+// Copy
+copyBtn.addEventListener('click', async () => {
+  const text = targetTextEl.value;
+  if (!text) { showToast('コピーするテキストがありません', 'error'); return; }
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('クリップボードにコピーしました', 'success');
+    copyBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
+    setTimeout(() => { copyBtn.innerHTML = '<i class="fa-solid fa-copy"></i>'; }, 1500);
+  } catch(e) {
+    showToast('コピーに失敗しました', 'error');
+  }
+});
+
+// Speech Recognition
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.continuous = false;
+  recognition.interimResults = true;
+
+  recognition.onstart = () => {
+    isRecording = true;
+    micBtn.classList.add('recording');
+    micBtn.innerHTML = '<i class="fa-solid fa-stop"></i>';
+    speechBadge.classList.add('visible');
+    setStatus('音声入力中... 話しかけてください', 'loading');
+  };
+
+  recognition.onresult = (e) => {
+    let interim = '';
+    let final = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) final += e.results[i][0].transcript;
+      else interim += e.results[i][0].transcript;
+    }
+    sourceTextEl.value = final || interim;
+    sourceCharCount.textContent = sourceTextEl.value.length + ' 文字';
+  };
+
+  recognition.onend = () => {
+    isRecording = false;
+    micBtn.classList.remove('recording');
+    micBtn.innerHTML = '<i class="fa-solid fa-microphone"></i>';
+    speechBadge.classList.remove('visible');
+    setStatus('音声入力完了', 'success');
+    if (sourceTextEl.value.trim()) translate();
+  };
+
+  recognition.onerror = (e) => {
+    isRecording = false;
+    micBtn.classList.remove('recording');
+    micBtn.innerHTML = '<i class="fa-solid fa-microphone"></i>';
+    speechBadge.classList.remove('visible');
+    const msgs = {
+      'no-speech': 'マイクに音声が検出されませんでした',
+      'not-allowed': 'マイクのアクセスが拒否されました',
+      'network': 'ネットワークエラーが発生しました'
+    };
+    setStatus(msgs[e.error] || '音声認識エラーが発生しました', 'error');
+  };
+
+  micBtn.addEventListener('click', () => {
+    if (isRecording) {
+      recognition.stop();
+    } else {
+      recognition.lang = langs[sourceLang].code;
+      try { recognition.start(); }
+      catch(e) { setStatus('音声認識を開始できませんでした', 'error'); }
+    }
+  });
+} else {
+  micBtn.title = 'このブラウザは音声入力に対応していません';
+  micBtn.style.opacity = '0.4';
+  micBtn.style.cursor = 'not-allowed';
+}
+
+// Speech Synthesis
+speakBtn.addEventListener('click', () => {
+  const text = targetTextEl.value;
+  if (!text) { showToast('読み上げるテキストがありません', 'error'); return; }
+  if ('speechSynthesis' in window) {
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      isSpeaking = false;
+      speakBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+      return;
+    }
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = langs[targetLang].code;
+    utter.rate = 0.9;
+    utter.onstart = () => {
+      isSpeaking = true;
+      speakBtn.innerHTML = '<i class="fa-solid fa-stop"></i>';
+    };
+    utter.onend = utter.onerror = () => {
+      isSpeaking = false;
+      speakBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+    };
+    window.speechSynthesis.speak(utter);
+  } else {
+    showToast('このブラウザは音声読み上げに対応していません', 'error');
+  }
+});
+
+// History
+function loadHistory() {
+  try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); }
+  catch(e) { return []; }
+}
+function saveHistory(src, tgt) {
+  const history = loadHistory();
+  const entry = {
+    id: Date.now().toString(36),
+    ts: new Date().toISOString(),
+    srcLang: sourceLang,
+    tgtLang: targetLang,
+    src, tgt
+  };
+  history.unshift(entry);
+  if (history.length > MAX_HISTORY) history.length = MAX_HISTORY;
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  renderHistory();
+}
+function deleteHistory(id) {
+  let history = loadHistory().filter(h => h.id !== id);
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  renderHistory();
+}
+function renderHistory() {
+  const history = loadHistory();
+  historyCount.textContent = history.length;
+  if (history.length === 0) {
+    historyList.innerHTML = `<div class="empty-history"><i class="fa-regular fa-clock"></i>まだ翻訳履歴がありません</div>`;
+    return;
+  }
+  historyList.innerHTML = history.map(h => {
+    const date = new Date(h.ts);
+    const timeStr = date.toLocaleDateString('ja-JP', {month:'short',day:'numeric'}) + ' ' +
+      date.toLocaleTimeString('ja-JP', {hour:'2-digit',minute:'2-digit'});
+    const srcLabel = langs[h.srcLang]?.label || h.srcLang;
+    const tgtLabel = langs[h.tgtLang]?.label || h.tgtLang;
+    const srcClass = h.srcLang === 'my' ? 'history-text my' : 'history-text';
+    const tgtClass = h.tgtLang === 'my' ? 'history-text my' : 'history-text';
+    return `
+      <div class="history-item" data-id="${h.id}">
+        <div class="history-cell">
+          <div class="history-label">${srcLabel}</div>
+          <div class="${srcClass}">${escHtml(h.src)}</div>
+        </div>
+        <div class="history-cell">
+          <div class="history-label">${tgtLabel}</div>
+          <div class="${tgtClass}">${escHtml(h.tgt)}</div>
+        </div>
+        <div class="history-meta">
+          <span class="history-time"><i class="fa-regular fa-clock" style="margin-right:3px;"></i>${timeStr}</span>
+          <div class="history-actions">
+            <button class="history-btn" onclick="reuseHistory('${h.id}')">再利用</button>
+            <button class="history-btn del" onclick="deleteHistory('${h.id}')">削除</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+function reuseHistory(id) {
+  const h = loadHistory().find(x => x.id === id);
+  if (!h) return;
+  sourceLang = h.srcLang;
+  targetLang = h.tgtLang;
+  updateLangUI();
+  sourceTextEl.value = h.src;
+  targetTextEl.value = h.tgt;
+  sourceCharCount.textContent = h.src.length + ' 文字';
+  targetCharCount.textContent = h.tgt.length + ' 文字';
+  setStatus('履歴から復元しました', 'success');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+clearAllHistoryBtn.addEventListener('click', () => {
+  if (confirm('翻訳履歴をすべて削除しますか？')) {
+    localStorage.removeItem(HISTORY_KEY);
+    renderHistory();
+    showToast('履歴を削除しました', 'success');
+  }
+});
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+window.reuseHistory = reuseHistory;
+window.deleteHistory = deleteHistory;
+
+// Toast
+function showToast(msg, type = 'success') {
+  const toast = document.getElementById('toast');
+  const icon = toast.querySelector('i');
+  document.getElementById('toastMsg').textContent = msg;
+  icon.className = type === 'success' ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-exclamation';
+  toast.className = 'toast ' + type + ' show';
+  setTimeout(() => { toast.classList.remove('show'); }, 2500);
+}
+
+// Init
+renderHistory();
+</script>
+</body>
+</html>
